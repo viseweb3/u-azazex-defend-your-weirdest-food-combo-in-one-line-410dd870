@@ -31,6 +31,9 @@ if (LINE.length < 1 || LINE.length > 199) {
 if (!LINE.trim()) {
   throw new Error("line must not be only whitespace");
 }
+if (/[\r\n]/.test(LINE)) {
+  throw new Error("line must be a single line, no line breaks allowed");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
